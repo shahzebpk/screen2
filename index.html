@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Hero & Full Menu Grid Board</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 16:9 Aspect Ratio Container */
+        .menu-container {
+            position: relative;
+            width: 100vw;
+            height: 56.25vw;
+            max-height: 100vh;
+            max-width: 177.78vh;
+            background: #0e0e0e;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.9);
+            border: 3px solid #f1c40f;
+        }
+
+        /* Timer Bar set to 7 seconds */
+        .timer-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: #f1c40f;
+            width: 100%;
+            animation: countdown 7s linear infinite;
+            z-index: 100;
+        }
+
+        @keyframes countdown {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+
+        /* Fullscreen Button */
+        .fullscreen-btn {
+            position: absolute;
+            top: 12px;
+            right: 20px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #f1c40f, #d4ac0d);
+            color: #0e0e0e;
+            border: none;
+            padding: 8px 20px;
+            font-size: 0.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(241, 196, 15, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .fullscreen-btn:hover {
+            transform: scale(1.08);
+            background: #ffffff;
+        }
+
+        /* Main Display Layout */
+        .main-display {
+            display: flex;
+            flex: 1;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0c0c0c 100%);
+            overflow: hidden;
+        }
+
+        /* LEFT SIDE: Large Image on top, then Name, then Price */
+        .hero-box {
+            flex: 1.1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            text-align: center;
+            border-right: 2px dashed rgba(241, 196, 15, 0.3);
+            position: relative;
+        }
+
+        .product-num {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #f1c40f;
+            color: #000;
+            font-weight: 900;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 0.75rem;
+        }
+
+        .hero-badge {
+            background: rgba(241, 196, 15, 0.15);
+            color: #f1c40f;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            border: 1px solid #f1c40f;
+            text-transform: uppercase;
+        }
+
+        .hero-box img {
+            width: 220px;
+            height: 220px;
+            object-fit: contain;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.8));
+            animation: zoomIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hero-box h2 {
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .hero-box .price {
+            font-size: 2.3rem;
+            color: #f1c40f;
+            font-weight: 900;
+            text-shadow: 0 0 20px rgba(241, 196, 15, 0.4);
+            line-height: 1;
+        }
+
+        /* RIGHT SIDE: Compact Static Grid (All 36 Items Visible Without Scrolling) */
+        .right-section {
+            flex: 2.9;
+            display: flex;
+            flex-direction: column;
+            padding: 14px 18px 10px 18px;
+            overflow: hidden;
+            justify-content: center;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-template-rows: repeat(6, 1fr);
+            gap: 5px;
+            width: 100%;
+            height: 100%;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 7px;
+            padding: 3px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .card-num {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            background: rgba(241, 196, 15, 0.2);
+            color: #f1c40f;
+            font-weight: 800;
+            padding: 1px 3px;
+            border-radius: 3px;
+            font-size: 0.45rem;
+            z-index: 2;
+        }
+
+        /* Made grid item pictures noticeably bigger */
+        .card img {
+            width: 54px;
+            height: 54px;
+            object-fit: contain;
+            margin-top: 1px;
+        }
+
+        .card h3 {
+            font-size: 0.52rem;
+            color: #ffffff;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+            line-height: 1.1;
+        }
+
+        .card .price {
+            font-size: 0.62rem;
+            color: #f1c40f;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu-container" id="menuContainer">
+        <div class="timer-bar" id="timerBar"></div>
+        <button class="fullscreen-btn" id="fullscreenBtn" onclick="openFullscreen()">Go Fullscreen</button>
+
+        <!-- Main Display Layout -->
+        <div class="main-display">
+            <!-- LEFT: Large Image on top, then Name, then Price -->
+            <div class="hero-box">
+                <div class="product-num" id="heroNum">#1</div>
+                <div class="hero-badge" id="heroBadge">Loading...</div>
+                <img id="heroImg" src="1.png" alt="Food Item">
+                <h2 id="heroTitle">Loading...</h2>
+                <div class="price" id="heroPrice">€0.00</div>
+            </div>
+
+            <!-- RIGHT: Compact Static Grid Displaying All 36 Items Without Scroll or Header Text -->
+            <div class="right-section">
+                <div class="grid-container" id="staticGrid">
+                    <!-- All 36 cards populated dynamically via script -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Complete list of all 36 menu items mapped to images 1.png through 36.png
+        const menuItems = [
+            // Chicken Main Course (1 to 12)
+            { name: "Chicken Curry", price: "€11.50", category: "🍗 CHICKEN", img: "1.png" },
+            { name: "Chicken Korma", price: "€11.90", category: "🍗 CHICKEN", img: "2.png" },
+            { name: "Butter Chicken", price: "€11.90", category: "🍗 CHICKEN", img: "3.png" },
+            { name: "Chicken Roghan Josh", price: "€11.90", category: "🍗 CHICKEN", img: "4.png" },
+            { name: "Chicken Jalfrezi", price: "€11.90", category: "🍗 CHICKEN", img: "5.png" },
+            { name: "Chicken Karahi", price: "€11.90", category: "🍗 CHICKEN", img: "6.png" },
+            { name: "Chicken Charsi Karahi", price: "€12.90", category: "🍗 CHICKEN", img: "7.png" },
+            { name: "Chilli Chicken", price: "€11.50", category: "🍗 CHICKEN", img: "8.png" },
+            { name: "White Chicken Curry", price: "€12.50", category: "🍗 CHICKEN", img: "9.png" },
+            { name: "Chicken Gola Karahi Kebab", price: "€12.90", category: "🍗 CHICKEN", img: "10.png" },
+            { name: "Ginger Chicken Karahi", price: "€12.90", category: "🍗 CHICKEN", img: "11.png" },
+            { name: "Spinach Chicken", price: "€12.50", category: "🍗 CHICKEN", img: "12.png" },
+            
+            // Lamb Specialties (13 to 22)
+            { name: "Lamb Curry", price: "€13.90", category: "🥩 LAMB", img: "13.png" },
+            { name: "Lamb Korma", price: "€14.50", category: "🥩 LAMB", img: "14.png" },
+            { name: "Lamb Roghan Josh", price: "€13.90", category: "🥩 LAMB", img: "15.png" },
+            { name: "Lamb Jalfrezi", price: "€13.90", category: "🥩 LAMB", img: "16.png" },
+            { name: "Lamb Karahi", price: "€14.50", category: "🥩 LAMB", img: "17.png" },
+            { name: "Namkeen Gosht", price: "€15.50", category: "🥩 LAMB", img: "18.png" },
+            { name: "Lamb Kebab Karahi", price: "€14.90", category: "🥩 LAMB", img: "19.png" },
+            { name: "Mattar Qeema", price: "€12.90", category: "🥩 LAMB", img: "20.png" },
+            { name: "Aloo Qeema", price: "€12.50", category: "🥩 LAMB", img: "21.png" },
+            { name: "Palak Qeema", price: "€12.90", category: "🥩 LAMB", img: "22.png" },
+
+            // Vegetarian Dishes (23 to 36)
+            { name: "Mix Veg Curry", price: "€8.90", category: "🥬 VEG", img: "23.png" },
+            { name: "Okra Masala", price: "€9.90", category: "🥬 VEG", img: "24.png" },
+            { name: "Bombay Potato", price: "€8.50", category: "🥬 VEG", img: "25.png" },
+            { name: "Aloo Chana", price: "€8.50", category: "🥬 VEG", img: "26.png" },
+            { name: "Lahori Chana", price: "€9.90", category: "🥬 VEG", img: "27.png" },
+            { name: "Aloo Palak", price: "€8.90", category: "🥬 VEG", img: "28.png" },
+            { name: "Palak Paneer", price: "€10.90", category: "🥬 VEG", img: "29.png" },
+            { name: "Butter Paneer", price: "€10.90", category: "🥬 VEG", img: "30.png" },
+            { name: "Daal Chana", price: "€8.50", category: "🥬 VEG", img: "31.png" },
+            { name: "Daal Palak", price: "€8.50", category: "🥬 VEG", img: "32.png" },
+            { name: "Daal Masoor", price: "€8.50", category: "🥬 VEG", img: "33.png" },
+            { name: "Daal Makhni", price: "€9.50", category: "🥬 VEG", img: "34.png" },
+            { name: "Rajma", price: "€8.90", category: "🥬 VEG", img: "35.png" },
+            { name: "Aloo Mattar", price: "€8.90", category: "🥬 VEG", img: "36.png" }
+        ];
+
+        let currentIndex = 0;
+
+        // Populate the Right Static Grid with all 36 items compactly without scrolling
+        function populateStaticGrid() {
+            const gridContainer = document.getElementById('staticGrid');
+            gridContainer.innerHTML = '';
+            menuItems.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <span class="card-num">#${index + 1}</span>
+                    <img src="${item.img}" alt="${item.name}">
+                    <h3>${item.name}</h3>
+                    <div class="price">${item.price}</div>
+                `;
+                gridContainer.appendChild(card);
+            });
+        }
+
+        // Update Left Dynamic Hero Section every 7 seconds
+        function updateDynamicSection() {
+            const hero = menuItems[currentIndex];
+            document.getElementById('heroNum').innerText = `#${currentIndex + 1}`;
+            document.getElementById('heroImg').src = hero.img;
+            document.getElementById('heroTitle').innerText = hero.name;
+            document.getElementById('heroBadge').innerText = hero.category;
+            document.getElementById('heroPrice').innerText = hero.price;
+
+            // Advance index
+            currentIndex = (currentIndex + 1) % menuItems.length;
+
+            // Reset 7-second timer bar animation
+            const timerBar = document.getElementById('timerBar');
+            timerBar.style.animation = 'none';
+            timerBar.offsetHeight; 
+            timerBar.style.animation = 'countdown 7s linear infinite';
+        }
+
+        // Initialize grid and rotation
+        populateStaticGrid();
+        updateDynamicSection();
+        setInterval(updateDynamicSection, 7000);
+
+        // Fullscreen Toggle (hides button on click)
+        function openFullscreen() {
+            const elem = document.getElementById("menuContainer");
+            const btn = document.getElementById("fullscreenBtn");
+
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen();
+            } else if (elem.webkitRequestFullscreen) {
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) {
+                elem.msRequestFullscreen();
+            }
+            
+            btn.style.display = "none";
+        }
+    </script>
+</body>
+</html>
